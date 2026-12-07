@@ -8,7 +8,23 @@ public class Pelanggan implements Serializable {
 
     private String id;
     private String nama;
+    private String email;
 
+    public Pelanggan(String id, String nama, String email) {
+        this.id = id;
+        this.nama = nama;
+        this.email = email;
+    }
+
+    public String getEmail() {
+        return (email == null || email.isBlank()) ? "-" : email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+    
+    
     public Pelanggan(String id, String nama) {
         this.id = id;
         this.nama = nama;

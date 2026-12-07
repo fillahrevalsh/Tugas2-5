@@ -1,0 +1,29 @@
+TRANSAKSI PENJUALAN
+ID Pelanggan: P001
+Nama Pelanggan: Budi
+Pesanan: Geprek Keju
+Total: Rp22000
+Status: Berhasil
+--------------------------
+TRANSAKSI PENJUALAN
+ID Pelanggan: P003
+Nama Pelanggan: Andi
+Pesanan: Geprek Original
+Total: Rp15000
+Status: Berhasil
+--------------------------
+TRANSAKSI PENJUALAN
+ID Pelanggan: P001
+Nama Pelanggan: Budi
+Pesanan: Geprek Original
+Total: Rp15000
+Status: Berhasil
+--------------------------
+TRANSAKSI PENJUALAN
+ID Pelanggan: P001
+Nama Pelanggan: Budi
+Pesanan: Geprek Original
+Total: Rp15000
+Status: Berhasil
+--------------------------
+[2026-12-07] Pelanggan: P001 - Budi | Menu: Geprek Original | Total: Rp15000

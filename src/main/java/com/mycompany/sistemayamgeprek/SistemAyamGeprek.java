@@ -14,6 +14,7 @@ import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -49,6 +50,41 @@ public class SistemAyamGeprek extends Application {
     private TextField tfCari;
     private ComboBox<String> cbPelanggan;
     private ComboBox<String> cbPilihPesanan;
+
+    public ArrayList<AyamGeprek> getDaftarPesanan() {
+        return this.daftarPesanan;
+    }
+
+    public ArrayList<Pelanggan> getDaftarPelanggan() {
+        return new ArrayList<>(this.dataPelanggan.values());
+    }
+
+    public boolean isPelangganTerdaftar(String id) {
+        return dataPelanggan.containsKey(id);
+    }
+
+    public void hapusPesanan(int index) {
+        if (index < 0 || index >= daftarPesanan.size()) {
+            throw new IndexOutOfBoundsException("Indeks pesanan tidak valid.");
+        }
+        daftarPesanan.remove(index);
+    }
+
+    public String getLogTransaksiTeks() {
+        return bacaLogTransaksiTeks();
+    }
+
+    public javafx.scene.Parent muatSceneDashboardFXML(String namaPetugas, Runnable onLogout) throws java.io.IOException {
+        java.net.URL fxmlUrl = getClass().getResource("/com/mycompany/sistemayamgeprek/DashboardView.fxml");
+        if (fxmlUrl == null) {
+            throw new java.io.FileNotFoundException("File DashboardView.fxml tidak ditemukan di resources/com/mycompany/sistemayamgeprek/");
+        }
+        javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(fxmlUrl);
+        javafx.scene.Parent root = loader.load();
+        DashboardController controller = loader.getController();
+        controller.initData(this, namaPetugas, onLogout);
+        return root;
+    }
 
     public SistemAyamGeprek() {
         daftarPesanan = new ArrayList<>();
@@ -355,21 +391,36 @@ public class SistemAyamGeprek extends Application {
             String pass = pfPassword.getText();
 
             if (user.equalsIgnoreCase("admin") && pass.equals("1234")) {
-                lblKasirAktif.setText("Petugas: " + user);
-                perbaruiTampilanGUI();
-                lblStatusBar.setText("Berhasil login sebagai " + user + ".");
+                try {
+                    javafx.scene.Parent rootDashboard = muatSceneDashboardFXML(user, () -> {
+                        primaryStage.setTitle("Sistem Ayam Geprek - Login Petugas");
+                        primaryStage.setScene(sceneLogin);
+                        primaryStage.setResizable(false);
+                        primaryStage.setMinWidth(430);
+                        primaryStage.setMinHeight(320);
+                        primaryStage.setWidth(430);
+                        primaryStage.setHeight(330);
+                        primaryStage.centerOnScreen();
+                    });
 
-                primaryStage.setTitle("Sistem Ayam Geprek - Dashboard Utama");
-                primaryStage.setScene(sceneDashboard);
-                primaryStage.setResizable(true);
-                primaryStage.setMinWidth(880);
-                primaryStage.setMinHeight(580);
-                primaryStage.centerOnScreen();
+                    Scene sceneDashboardFXML = new Scene(rootDashboard, 960, 650);
+                    primaryStage.setTitle("Sistem Ayam Geprek - Dashboard Utama");
+                    primaryStage.setScene(sceneDashboardFXML);
+                    primaryStage.setResizable(true);
+                    primaryStage.setMinWidth(880);
+                    primaryStage.setMinHeight(580);
+                    primaryStage.centerOnScreen();
 
-                tfUsername.clear();
-                pfPassword.clear();
-                lblInfoLogin.setText("Tips: Tekan Enter untuk masuk, atau ESC untuk reset form.");
-                lblInfoLogin.setStyle("-fx-font-size: 11px; -fx-text-fill: #78716c;");
+                    tfUsername.clear();
+                    pfPassword.clear();
+                    lblInfoLogin.setText("Tips: Tekan Enter untuk masuk, atau ESC untuk reset form.");
+                    lblInfoLogin.setStyle("-fx-font-size: 11px; -fx-text-fill: #78716c;");
+                } catch (IOException e) {
+                    DialogHelper.tampilkanAlert(
+                            AlertType.ERROR,
+                            "Gagal Memuat FXML",
+                            "DashboardView.fxml tidak dapat dimuat: " + e.getMessage());
+                }
             } else {
                 lblInfoLogin.setText("Login gagal! Gunakan username 'admin' dan password '1234'.");
                 lblInfoLogin.setStyle("-fx-font-size: 11px; -fx-text-fill: #dc2626;");
