@@ -19,6 +19,7 @@ public class SistemAyamGeprek extends Application {
 
     private static final String PATH_LOGIN_FXML = "/fxml/LoginView.fxml";
     private static final String PATH_DASHBOARD_FXML = "/fxml/DashboardView.fxml";
+    private static final String PATH_CSS = "/css/geprek.css";
 
     private SistemAyamGeprekModel model;
     private Stage primaryStage;
@@ -52,6 +53,13 @@ public class SistemAyamGeprek extends Application {
         primaryStage.show();
     }
 
+    private void terapkanTema(Scene scene) {
+        java.net.URL css = getClass().getResource(PATH_CSS);
+        if (css != null) {
+            scene.getStylesheets().add(css.toExternalForm());
+        }
+    }
+
     private void tampilkanLogin() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(PATH_LOGIN_FXML));
@@ -60,6 +68,7 @@ public class SistemAyamGeprek extends Application {
             controller.setOnLoginSuccess(this::tampilkanDashboard);
 
             Scene sceneLogin = new Scene(root, 420, 300);
+            terapkanTema(sceneLogin);
             sceneLogin.setOnKeyPressed(event -> {
                 if (event.getCode() == KeyCode.ESCAPE) {
                     controller.handleShortcutReset();
@@ -86,6 +95,7 @@ public class SistemAyamGeprek extends Application {
             controller.initData(model, namaPetugas, this::tampilkanLogin);
 
             Scene sceneDashboard = new Scene(root, 960, 650);
+            terapkanTema(sceneDashboard);
             sceneDashboard.getAccelerators().put(
                     new KeyCodeCombination(KeyCode.S, KeyCombination.CONTROL_DOWN),
                     controller::handleSimpanData);

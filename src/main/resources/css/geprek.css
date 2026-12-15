@@ -1,0 +1,713 @@
+/* =====================================================================
+   geprek.css : tema "Papan Menu Warung Geprek"
+   Letak berkas: src/main/resources/css/geprek.css
+   Palet:
+     coklat gorengan  #3B1D0E   garis, teks utama
+     merah sambal     #C8230E   header, tab aktif
+     oranye cabai     #EA580C   aksi utama (sama dengan warna tombol di LoginController)
+     emas kulit       #F7B731   aksen, tombol sekunder
+     nasi hangat      #FFF0C9   latar halaman
+     kertas bungkus   #FFFBF0   latar kartu dan kolom isian
+     hijau lalapan    #3F8A3A   aksi simpan dan tambah
+   ===================================================================== */
+
+.root {
+    -geprek-brown: #3B1D0E;
+    -geprek-red: #C8230E;
+    -geprek-red-dark: #8E1507;
+    -geprek-orange: #EA580C;
+    -geprek-gold: #F7B731;
+    -geprek-gold-soft: #FFD86B;
+    -geprek-rice: #FFF0C9;
+    -geprek-paper: #FFFBF0;
+    -geprek-green: #3F8A3A;
+    -geprek-line-soft: #C9A26B;
+
+    -fx-font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+    -fx-font-size: 13px;
+    -fx-accent: #EA580C;
+    -fx-focus-color: #EA580C;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ---------- latar halaman ---------- */
+.app-root {
+    -fx-background-color: -geprek-rice;
+}
+
+.login-root {
+    -fx-background-color: linear-gradient(to bottom, #FFE9B8, #FFD98A);
+}
+
+/* ---------- kartu (papan menu) ---------- */
+.card {
+    -fx-background-color: -geprek-paper;
+    -fx-background-radius: 14;
+    -fx-border-color: -geprek-brown;
+    -fx-border-width: 2;
+    -fx-border-radius: 14;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 5, 5);
+}
+
+.login-card {
+    -fx-background-color: -geprek-paper;
+    -fx-background-radius: 14;
+    -fx-border-color: -geprek-brown;
+    -fx-border-width: 2.5;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 6, 6);
+}
+
+.card-stripe {
+    -fx-background-color: linear-gradient(to right, #8E1507, #C8230E, #EA580C, #F7B731);
+    -fx-background-radius: 11 11 0 0;
+    -fx-border-color: transparent transparent #3B1D0E transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+/* ---------- header aplikasi ---------- */
+.app-header {
+    -fx-background-color: linear-gradient(to right, #8E1507, #C8230E 55%, #EA580C);
+    -fx-border-color: transparent transparent #3B1D0E transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-spacing: 10;
+}
+
+.app-title {
+    -fx-font-family: "Georgia", serif;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFF0C9;
+}
+
+.app-tagline {
+    -fx-font-size: 11.5px;
+    -fx-font-style: italic;
+    -fx-text-fill: #FFD86B;
+}
+
+.badge {
+    -fx-background-color: radial-gradient(center 40% 35%, radius 80%, #FFE08A, #F7B731);
+    -fx-background-radius: 50;
+    -fx-border-color: -geprek-brown;
+    -fx-border-width: 2.5;
+    -fx-border-radius: 50;
+    -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 2, 2);
+}
+
+.badge-text {
+    -fx-font-family: "Georgia", serif;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -geprek-brown;
+}
+
+.petugas-pill {
+    -fx-background-color: rgba(255, 255, 255, 0.16);
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(255, 240, 201, 0.6);
+    -fx-border-radius: 20;
+    -fx-border-width: 1.5;
+    -fx-padding: 5 14 5 14;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFF0C9;
+}
+
+/* ---------- bilah status ---------- */
+.status-bar {
+    -fx-background-color: -geprek-brown;
+}
+
+.status-text {
+    -fx-text-fill: #FFE9B8;
+    -fx-font-size: 12px;
+}
+
+.status-stat {
+    -fx-text-fill: -geprek-gold;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- judul dan label ---------- */
+.section-title {
+    -fx-font-family: "Georgia", serif;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -geprek-red-dark;
+    -fx-border-color: transparent transparent #F7B731 transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-padding: 0 0 2 0;
+}
+
+.section-hint {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #7A5A3C;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -geprek-brown;
+}
+
+.error-label {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: #DC2626;
+}
+
+.info-login {
+    -fx-font-size: 11px;
+    -fx-text-fill: #78716C;
+}
+
+/* ---------- tombol ---------- */
+.btn-orange, .btn-gold, .btn-green, .btn-red, .btn-dark, .btn-cream {
+    -fx-background-radius: 10;
+    -fx-border-color: -geprek-brown;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-font-weight: bold;
+    -fx-padding: 7 15 7 15;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 3, 3);
+}
+
+.btn-orange { -fx-background-color: #EA580C; -fx-text-fill: white; }
+.btn-gold   { -fx-background-color: #F7B731; -fx-text-fill: #3B1D0E; }
+.btn-green  { -fx-background-color: #3F8A3A; -fx-text-fill: white; }
+.btn-red    { -fx-background-color: #C8230E; -fx-text-fill: white; }
+.btn-dark   { -fx-background-color: #3B1D0E; -fx-text-fill: #FFE9B8; -fx-border-color: #FFE9B8; -fx-effect: dropshadow(gaussian, #1E0E06, 0, 0, 3, 3); }
+.btn-cream  { -fx-background-color: #FFFBF0; -fx-text-fill: #3B1D0E; }
+
+.btn-orange:hover { -fx-background-color: #C2410C; }
+.btn-gold:hover   { -fx-background-color: #FFD86B; }
+.btn-green:hover  { -fx-background-color: #2F6B2B; }
+.btn-red:hover    { -fx-background-color: #8E1507; }
+.btn-dark:hover   { -fx-background-color: #5A2D14; }
+.btn-cream:hover  { -fx-background-color: #FFE9B8; }
+
+.btn-orange:pressed, .btn-gold:pressed, .btn-green:pressed,
+.btn-red:pressed, .btn-dark:pressed, .btn-cream:pressed {
+    -fx-translate-x: 2;
+    -fx-translate-y: 2;
+    -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 1, 1);
+}
+
+.btn-orange:focused, .btn-gold:focused, .btn-green:focused,
+.btn-red:focused, .btn-dark:focused, .btn-cream:focused {
+    -fx-border-color: #3B1D0E;
+}
+
+/* ---------- kolom isian ---------- */
+.text-field, .password-field {
+    -fx-background-color: -geprek-paper;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -geprek-line-soft;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-padding: 6 10 6 10;
+    -fx-text-fill: -geprek-brown;
+    -fx-prompt-text-fill: #A88B6E;
+    -fx-highlight-fill: #F7B731;
+    -fx-highlight-text-fill: #3B1D0E;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-background-color: white;
+    -fx-border-color: -geprek-orange;
+}
+
+.text-area {
+    -fx-background-color: -geprek-paper;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -geprek-line-soft;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-control-inner-background: transparent;
+    -fx-text-fill: -geprek-brown;
+    -fx-prompt-text-fill: #A88B6E;
+    -fx-highlight-fill: #F7B731;
+    -fx-highlight-text-fill: #3B1D0E;
+}
+
+.text-area:focused {
+    -fx-background-color: white;
+    -fx-border-color: -geprek-orange;
+}
+
+.log-area {
+    -fx-background-color: #FFF8DC;
+    -fx-border-color: -geprek-brown;
+    -fx-border-style: segments(7, 4);
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12.5px;
+}
+
+.log-area:focused {
+    -fx-background-color: #FFF8DC;
+    -fx-border-color: -geprek-brown;
+}
+
+/* ---------- combo box dan date picker ---------- */
+.combo-box, .date-picker {
+    -fx-background-color: -geprek-paper;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -geprek-line-soft;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+
+.combo-box:focused, .date-picker:focused {
+    -fx-background-color: white;
+    -fx-border-color: -geprek-orange;
+}
+
+.combo-box-base > .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -geprek-brown;
+    -fx-padding: 4 4 4 6;
+}
+
+.combo-box-base > .arrow-button, .date-picker > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.combo-box-base > .arrow-button > .arrow, .date-picker > .arrow-button > .arrow {
+    -fx-background-color: -geprek-brown;
+}
+
+.date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.date-picker .text-field:focused {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.combo-box-popup > .list-view {
+    -fx-background-color: -geprek-paper;
+    -fx-border-color: -geprek-brown;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 3, 3);
+}
+
+.date-picker-popup {
+    -fx-background-color: -geprek-paper;
+    -fx-border-color: -geprek-brown;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 3, 3);
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: -geprek-gold-soft;
+}
+
+.date-picker-popup .day-cell:selected {
+    -fx-background-color: -geprek-orange;
+    -fx-text-fill: white;
+}
+
+/* ---------- radio dan checkbox ---------- */
+.radio-button, .check-box {
+    -fx-text-fill: -geprek-brown;
+}
+
+.radio-button > .radio {
+    -fx-background-color: #3B1D0E, #FFFBF0;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 1em;
+}
+
+.radio-button > .radio > .dot {
+    -fx-background-color: transparent;
+}
+
+.radio-button:selected > .radio > .dot {
+    -fx-background-color: -geprek-orange;
+}
+
+.check-box > .box {
+    -fx-background-color: #3B1D0E, #FFFBF0;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 5, 3;
+    -fx-padding: 3;
+}
+
+.check-box:selected > .box {
+    -fx-background-color: #3B1D0E, #3F8A3A;
+}
+
+.check-box:selected > .box > .mark {
+    -fx-background-color: white;
+}
+
+/* ---------- daftar ---------- */
+.list-view {
+    -fx-background-color: -geprek-paper;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -geprek-line-soft;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-padding: 3;
+}
+
+.list-view:focused {
+    -fx-border-color: -geprek-orange;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -geprek-brown;
+    -fx-padding: 8 10 8 10;
+    -fx-font-size: 13px;
+}
+
+.list-cell:odd {
+    -fx-background-color: #FFF3D6;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: #FFE9B8;
+}
+
+.list-cell:filled:selected, .list-cell:filled:selected:hover {
+    -fx-background-color: -geprek-orange;
+    -fx-text-fill: white;
+}
+
+/* ---------- tab ---------- */
+.tab-pane {
+    -fx-tab-min-height: 34;
+    -fx-tab-max-height: 34;
+    -fx-background-color: transparent;
+}
+
+.tab-pane > .tab-header-area {
+    -fx-padding: 12 16 0 16;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: #FFD86B;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-color: #3B1D0E;
+    -fx-border-width: 2 2 0 2;
+    -fx-border-radius: 10 10 0 0;
+    -fx-padding: 2 14 2 14;
+    -fx-cursor: hand;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: #FFE9B8;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: #C8230E;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: #3B1D0E;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: #FFF0C9;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: transparent;
+}
+
+/* ---------- scrollbar ---------- */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar > .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar > .thumb {
+    -fx-background-color: #D9A441;
+    -fx-background-insets: 2;
+    -fx-background-radius: 8;
+}
+
+.scroll-bar > .thumb:hover {
+    -fx-background-color: #EA580C;
+}
+
+.scroll-bar > .increment-button, .scroll-bar > .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar > .increment-button > .increment-arrow,
+.scroll-bar > .decrement-button > .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+.corner {
+    -fx-background-color: transparent;
+}
+
+/* =====================================================================
+   BAGIAN BARU: papan menu, kartu jenis, halaman panduan
+   ===================================================================== */
+
+/* ---------- papan menu (rail kiri, gaya papan tulis warung) ---------- */
+.menu-board {
+    -fx-background-color: #3B1D0E;
+    -fx-background-radius: 14;
+    -fx-border-color: #F7B731;
+    -fx-border-width: 2.5;
+    -fx-border-radius: 14;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, #1E0E06, 0, 0, 5, 5);
+}
+
+.board-title {
+    -fx-font-family: "Georgia", serif;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F7B731;
+    -fx-border-color: transparent transparent #F7B731 transparent;
+    -fx-border-style: segments(3, 4);
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 0 0 3 0;
+}
+
+.board-hint {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #E9CFA0;
+}
+
+.board-search {
+    -fx-background-color: rgba(255, 251, 240, 0.10);
+    -fx-border-color: rgba(255, 233, 184, 0.55);
+    -fx-text-fill: #FFF0C9;
+    -fx-prompt-text-fill: rgba(255, 233, 184, 0.55);
+}
+
+.board-search:focused {
+    -fx-background-color: rgba(255, 251, 240, 0.16);
+    -fx-border-color: #F7B731;
+}
+
+.board-list {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(255, 233, 184, 0.35);
+    -fx-border-width: 1.5;
+}
+
+.board-list:focused {
+    -fx-border-color: #F7B731;
+}
+
+.board-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FFF0C9;
+    -fx-padding: 9 10 9 10;
+}
+
+.board-list .list-cell:odd {
+    -fx-background-color: transparent;
+}
+
+.board-list .list-cell:filled {
+    -fx-border-color: transparent transparent rgba(255, 233, 184, 0.40) transparent;
+    -fx-border-style: segments(2, 4);
+    -fx-border-width: 0 0 1 0;
+}
+
+.board-list .list-cell:filled:hover {
+    -fx-background-color: rgba(247, 183, 49, 0.18);
+}
+
+.board-list .list-cell:filled:selected, .board-list .list-cell:filled:selected:hover {
+    -fx-background-color: #F7B731;
+    -fx-text-fill: #3B1D0E;
+}
+
+/* ---------- kartu pilihan jenis menu (RadioButton tampil seperti kartu) ---------- */
+.jenis-tile {
+    -fx-background-color: #FFFBF0;
+    -fx-background-radius: 12;
+    -fx-border-color: #3B1D0E;
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+    -fx-padding: 10 12 10 12;
+    -fx-text-fill: #3B1D0E;
+    -fx-font-size: 12px;
+    -fx-alignment: center-left;
+    -fx-graphic-text-gap: 10;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 3, 3);
+}
+
+.jenis-tile:hover {
+    -fx-background-color: #FFF0C9;
+}
+
+.jenis-tile:selected {
+    -fx-background-color: #F7B731;
+    -fx-translate-x: 2;
+    -fx-translate-y: 2;
+    -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 1, 1);
+}
+
+/* ---------- halaman dengan scroll ---------- */
+.page-scroll {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.page-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ---------- halaman panduan ---------- */
+.step-card {
+    -fx-background-color: -geprek-paper;
+    -fx-background-radius: 12;
+    -fx-border-color: -geprek-brown;
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+    -fx-padding: 12;
+    -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 3, 3);
+}
+
+.step-badge {
+    -fx-background-color: #EA580C;
+    -fx-background-radius: 50;
+    -fx-border-color: -geprek-brown;
+    -fx-border-width: 2;
+    -fx-border-radius: 50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.step-title {
+    -fx-font-family: "Georgia", serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -geprek-red-dark;
+}
+
+.step-text, .panduan-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: -geprek-brown;
+}
+
+.key-chip {
+    -fx-background-color: #FFF0C9;
+    -fx-background-radius: 6;
+    -fx-border-color: -geprek-brown;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+    -fx-padding: 3 9 3 9;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -geprek-brown;
+    -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 2, 2);
+}
+
+.chip-error, .chip-green, .chip-orange, .chip-gold, .chip-red, .chip-dark {
+    -fx-background-radius: 20;
+    -fx-border-width: 2;
+    -fx-border-radius: 20;
+    -fx-padding: 5 14 5 14;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.chip-error  { -fx-background-color: #FFFBF0; -fx-border-color: #DC2626; -fx-text-fill: #DC2626; }
+.chip-green  { -fx-background-color: #3F8A3A; -fx-border-color: #3B1D0E; -fx-text-fill: white; }
+.chip-orange { -fx-background-color: #EA580C; -fx-border-color: #3B1D0E; -fx-text-fill: white; }
+.chip-gold   { -fx-background-color: #F7B731; -fx-border-color: #3B1D0E; -fx-text-fill: #3B1D0E; }
+.chip-red    { -fx-background-color: #C8230E; -fx-border-color: #3B1D0E; -fx-text-fill: white; }
+.chip-dark   { -fx-background-color: #3B1D0E; -fx-border-color: #3B1D0E; -fx-text-fill: #FFE9B8; }
+
+/* ---------- dialog (dipakai bila DialogHelper memuat tema) ---------- */
+.dialog-pane {
+    -fx-background-color: -geprek-paper;
+    -fx-border-color: -geprek-brown;
+    -fx-border-width: 3;
+}
+
+.dialog-pane:header .header-panel {
+    -fx-background-color: linear-gradient(to right, #8E1507, #C8230E, #EA580C);
+    -fx-padding: 12 16 12 16;
+}
+
+.dialog-pane:header .header-panel .label {
+    -fx-font-family: "Georgia", serif;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFF0C9;
+}
+
+.dialog-pane > .content.label {
+    -fx-text-fill: -geprek-brown;
+    -fx-font-size: 13px;
+    -fx-padding: 14 18 10 18;
+}
+
+.dialog-pane > .button-bar > .container > .button {
+    -fx-background-color: #F7B731;
+    -fx-background-radius: 10;
+    -fx-border-color: #3B1D0E;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-text-fill: #3B1D0E;
+    -fx-font-weight: bold;
+    -fx-padding: 6 16 6 16;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 3, 3);
+}
+
+.dialog-pane > .button-bar > .container > .button:default {
+    -fx-background-color: #EA580C;
+    -fx-text-fill: white;
+}
+
+.dialog-pane > .button-bar > .container > .button:hover {
+    -fx-background-color: #FFD86B;
+}
+
+.dialog-pane > .button-bar > .container > .button:default:hover {
+    -fx-background-color: #C2410C;
+}
+
+.dialog-pane > .button-bar > .container > .button:pressed {
+    -fx-translate-x: 2;
+    -fx-translate-y: 2;
+    -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 1, 1);
+}
