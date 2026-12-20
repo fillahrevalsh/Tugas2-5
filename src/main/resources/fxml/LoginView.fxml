@@ -2,73 +2,44 @@
 
 <!-- Letak berkas: src/main/resources/fxml/LoginView.fxml -->
 
-<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="com.mycompany.sistemayamgeprek.controller.LoginController"
-           styleClass="login-root" prefWidth="420" prefHeight="300">
-    <stylesheets>
-        <URL value="@../css/geprek.css"/>
-    </stylesheets>
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.sistemayamgeprek.controller.LoginController" style="-fx-background-color: linear-gradient(to bottom, #FFE9B8, #FFD98A); -fx-base: #F4DFB5; -fx-accent: #EA580C; -fx-focus-color: #EA580C; -fx-faint-focus-color: #EA580C22;" prefWidth="420" prefHeight="300">
     <padding>
         <Insets top="14" right="20" bottom="20" left="14"/>
     </padding>
-
-    <VBox styleClass="login-card" maxHeight="-Infinity">
-        <Region styleClass="card-stripe" minHeight="10" prefHeight="10" maxHeight="10"/>
-
+    <VBox style="-fx-background-color: #FFFBF0; -fx-background-radius: 14; -fx-border-color: #3B1D0E; -fx-border-width: 2.5; -fx-border-radius: 14; -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 6, 6);" maxHeight="-Infinity">
+        <Region style="-fx-background-color: linear-gradient(to right, #8E1507, #C8230E, #EA580C, #F7B731); -fx-background-radius: 11 11 0 0; -fx-border-color: transparent transparent #3B1D0E transparent; -fx-border-width: 0 0 2 0;" minHeight="10" prefHeight="10" maxHeight="10"/>
         <VBox spacing="9">
             <padding>
                 <Insets top="12" right="18" bottom="14" left="18"/>
             </padding>
-
             <HBox spacing="12" alignment="CENTER_LEFT">
-                <StackPane styleClass="badge" minWidth="44" prefWidth="44" maxWidth="44"
-                           minHeight="44" prefHeight="44" maxHeight="44">
-                    <Label text="AG" styleClass="badge-text"/>
+                <StackPane style="-fx-background-color: radial-gradient(center 40% 35%, radius 80%, #FFE08A, #F7B731); -fx-background-radius: 50; -fx-border-color: #3B1D0E; -fx-border-width: 2.5; -fx-border-radius: 50; -fx-effect: dropshadow(gaussian, #3B1D0E, 0, 0, 2, 2);" minWidth="44" prefWidth="44" maxWidth="44" minHeight="44" prefHeight="44" maxHeight="44">
+                    <Label text="AG" style="-fx-font-family: 'Georgia'; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #3B1D0E;"/>
                 </StackPane>
                 <VBox alignment="CENTER_LEFT">
-                    <Label text="Sistem Penjualan Ayam Geprek" styleClass="section-title"/>
-                    <Label text="Masuk sebagai petugas (admin / 1234)" styleClass="section-hint">
-                        <padding>
-                            <Insets top="4" right="0" bottom="0" left="0"/>
-                        </padding>
-                    </Label>
+                    <Label text="Sistem Penjualan Ayam Geprek" style="-fx-font-family: 'Georgia'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #8E1507; -fx-border-color: transparent transparent #F7B731 transparent; -fx-border-width: 0 0 3 0;"/>
+                    <Label wrapText="true" text="Masuk sebagai petugas (admin / 1234)" style="-fx-font-size: 11.5px; -fx-text-fill: #7A5A3C;"/>
                 </VBox>
             </HBox>
-
             <GridPane hgap="10" vgap="8">
                 <columnConstraints>
                     <ColumnConstraints minWidth="74" prefWidth="74"/>
                     <ColumnConstraints hgrow="ALWAYS"/>
                 </columnConstraints>
-
-                <Label text="Username" styleClass="field-label"
-                       GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                <TextField fx:id="tfUsername" promptText="Masukkan username..."
-                           onAction="#handleLogin"
-                           GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-
-                <Label text="Password" styleClass="field-label"
-                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                <PasswordField fx:id="pfPassword" promptText="Masukkan password..."
-                               onAction="#handleLogin"
-                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Username" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #3B1D0E;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="tfUsername" promptText="Masukkan username..." onAction="#handleLogin" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Password" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #3B1D0E;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <PasswordField fx:id="pfPassword" promptText="Masukkan password..." onAction="#handleLogin" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
             </GridPane>
-
             <HBox spacing="12">
-                <Button fx:id="btnLogin" text="Masuk" styleClass="btn-orange"
-                        onAction="#handleLogin" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
-                <Button text="Reset" styleClass="btn-cream"
-                        onAction="#handleReset" minWidth="100" prefWidth="100"/>
+                <Button fx:id="btnLogin" text="Masuk" onAction="#handleLogin" style="-fx-background-color: #ea580c; -fx-text-fill: white; -fx-font-weight: bold;" maxWidth="Infinity" HBox.hgrow="ALWAYS" minHeight="34" prefHeight="34"/>
+                <Button text="Reset" onAction="#handleReset" style="-fx-background-color: #FFD86B; -fx-text-fill: #3B1D0E; -fx-font-weight: bold;" minWidth="100" prefWidth="100" minHeight="34" prefHeight="34"/>
             </HBox>
-
-            <Label fx:id="lblInfoLogin" styleClass="info-login" wrapText="true"
-                   text="Tips: Tekan Enter untuk masuk, atau ESC untuk reset form."
-                   minHeight="30" prefHeight="30" maxWidth="Infinity" alignment="TOP_LEFT"/>
+            <Label fx:id="lblInfoLogin" wrapText="true" text="Tips: Tekan Enter untuk masuk, atau ESC untuk reset form." style="-fx-font-size: 11px; -fx-text-fill: #78716c;" minHeight="30" prefHeight="30" maxWidth="Infinity" alignment="TOP_LEFT"/>
         </VBox>
     </VBox>
 </StackPane>

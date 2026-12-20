@@ -6,26 +6,15 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceDialog;
-import javafx.scene.control.DialogPane;
 import javafx.scene.control.TextInputDialog;
 
 public class DialogHelper {
-
-    private static final String PATH_CSS = "/css/geprek.css";
-
-    private static void terapkanTema(DialogPane panel) {
-        java.net.URL css = DialogHelper.class.getResource(PATH_CSS);
-        if (css != null) {
-            panel.getStylesheets().add(css.toExternalForm());
-        }
-    }
 
     public static void tampilkanAlert(AlertType tipe, String judul, String header, String pesan) {
         Alert alert = new Alert(tipe);
         alert.setTitle(judul);
         alert.setHeaderText(header);
         alert.setContentText(pesan);
-        terapkanTema(alert.getDialogPane());
         alert.showAndWait();
     }
 
@@ -38,7 +27,6 @@ public class DialogHelper {
         konfirmasi.setTitle(judul);
         konfirmasi.setHeaderText(header);
         konfirmasi.setContentText(pesan);
-        terapkanTema(konfirmasi.getDialogPane());
         Optional<ButtonType> hasil = konfirmasi.showAndWait();
         return hasil.isPresent() && hasil.get() == ButtonType.OK;
     }
@@ -48,7 +36,6 @@ public class DialogHelper {
         dialog.setTitle(judul);
         dialog.setHeaderText(header);
         dialog.setContentText(prompt);
-        terapkanTema(dialog.getDialogPane());
         return dialog.showAndWait();
     }
 
@@ -57,7 +44,6 @@ public class DialogHelper {
         dialog.setTitle(judul);
         dialog.setHeaderText(header);
         dialog.setContentText(prompt);
-        terapkanTema(dialog.getDialogPane());
         return dialog.showAndWait();
     }
 }
