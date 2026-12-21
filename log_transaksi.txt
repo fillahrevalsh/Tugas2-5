@@ -30,3 +30,5 @@ Status: Berhasil
 [2026-12-15] Pelanggan: P001 - Budi | Menu: Geprek Original | Total: Rp15000
 [2026-12-15] Pelanggan: P002 - Siti | Menu: Geprek Original | Total: Rp15000
 [2026-12-15] Pelanggan: P002 - Siti | Menu: ayam geprek | Total: Rp1000000
+[2026-12-21] Pelanggan: P003 - Juan | Menu: Geprek Juan | Total: Rp15000
+[2026-12-21] Pelanggan: P003 - Juan | Menu: Geprek Juan | Total: Rp15000

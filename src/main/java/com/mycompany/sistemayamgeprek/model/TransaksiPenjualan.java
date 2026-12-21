@@ -1,5 +1,6 @@
 package com.mycompany.sistemayamgeprek.model;
 
+import com.mycompany.sistemayamgeprek.model.menu.AyamGeprek;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDate;

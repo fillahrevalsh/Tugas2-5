@@ -1,4 +1,4 @@
-package com.mycompany.sistemayamgeprek.model;
+package com.mycompany.sistemayamgeprek.model.kontrak;
 
 public interface BisaDipesan {
     void prosesPemesanan();

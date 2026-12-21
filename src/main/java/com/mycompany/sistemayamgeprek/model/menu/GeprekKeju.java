@@ -1,6 +1,7 @@
-package com.mycompany.sistemayamgeprek.model;
+package com.mycompany.sistemayamgeprek.model.menu;
 
-import com.mycompany.sistemayamgeprek.model.AyamGeprek;
+import com.mycompany.sistemayamgeprek.model.kontrak.BisaDiberiTopping;
+import com.mycompany.sistemayamgeprek.model.kontrak.BisaDipesan;
 
 public class GeprekKeju extends AyamGeprek
         implements BisaDipesan, BisaDiberiTopping {

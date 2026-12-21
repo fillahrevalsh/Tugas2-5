@@ -1,7 +1,7 @@
 package com.mycompany.sistemayamgeprek.test;
 
-import com.mycompany.sistemayamgeprek.model.GeprekBiasa;
-import com.mycompany.sistemayamgeprek.model.PesananTidakDitemukanException;
+import com.mycompany.sistemayamgeprek.model.menu.GeprekBiasa;
+import com.mycompany.sistemayamgeprek.model.exception.PesananTidakDitemukanException;
 import com.mycompany.sistemayamgeprek.model.SistemAyamGeprekModel;
 import java.io.IOException;
 import java.nio.file.Files;
